@@ -27,9 +27,15 @@ const registries = [
 ];
 
 // A publish is visible to the registry API within seconds, but not always
-// instantly, so a miss is retried before it is called a failure.
-const RETRIES = 5;
-const RETRY_DELAY_MS = 4000;
+// instantly, so a miss is retried before it is called a failure. The retry
+// window must cover npm at its slowest, not its average: the 2026-12-04
+// releases measured 2m13s to 5m30s between the publish step exiting 0 and
+// the registry actually serving the freshly published versions, so the
+// budget is minutes, not seconds. A generous window is only ever spent when
+// a version is genuinely missing; a version that ships late is served on
+// the first poll after it appears.
+const RETRIES = 20;
+const RETRY_DELAY_MS = 30000;
 
 let failed = false;
 
