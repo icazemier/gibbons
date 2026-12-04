@@ -2,7 +2,7 @@
   "name": "@icazemier/gibbons",
   "type": "module",
   "private": false,
-  "version": "7.0.0-beta.0",
+  "version": "7.0.0-beta.2",
   "description": "Gibbons is a Node.js module which helps in managing user groups and user permissions with `bitwise` efficiency.",
   "contributors": [
     {
@@ -81,5 +81,10 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.0",
+    "markdown-it": "^15.0.3",
+    "minimatch": "^11.0.8"
   }
 }
