@@ -1,5 +1,17 @@
 # @icazemier/gibbons
 
+## 7.0.0
+
+### Minor Changes
+
+- 4526993: Graduate 7.0.0-beta.0 to the stable 7.0.0 release. The pre-mode exit left the version at the beta (initialVersions pin in pre.json), so a minor changeset moves it to 7.0.0; merging the following development→main promote publishes `latest`.
+
+### Patch Changes
+
+- 77ac045: fix(security): security fixes cross-spawn 7.0.6->7.1.0, markdown-it 14.3.0->15.0.3, minimatch 10.2.6->11.0.8
+
+  Applied and verified by the Hatchet security flow.
+
 ## 7.0.0-beta.2
 
 ### Patch Changes
