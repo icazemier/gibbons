@@ -31,3 +31,17 @@ jobs:
             exit 1
           fi
           echo "source branch is development, promotion may proceed"
+
+  # The release workflow lands its version bump through a pull request into
+  # main that it opens as github-actions[bot] and merges itself moments
+  # later. Every one of those guard runs so far ended with zero jobs
+  # executed and a red conclusion — noise on every release day. The rule
+  # above exempts the bot anyway, so this sentinel gives the bot's own pull
+  # requests one executed, succeeding job and a green conclusion.
+  bot-release-branch:
+    name: Bot release branch — exempt by design
+    if: github.event.pull_request.user.login == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Release bot's own pull request into main: the source-branch rule applies to humans only. This sentinel makes the run conclude green."
