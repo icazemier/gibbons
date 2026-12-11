@@ -5,6 +5,7 @@
     "@icazemier/gibbons": "7.1.0"
   },
   "changesets": [
-    "hatchet-deps-2026-12-11-02-08"
+    "hatchet-deps-2026-12-11-02-08",
+    "hatchet-deps-2026-12-11-21-05"
   ]
 }
