@@ -4,5 +4,7 @@
   "initialVersions": {
     "@icazemier/gibbons": "7.1.0"
   },
-  "changesets": []
+  "changesets": [
+    "hatchet-deps-2026-12-11-02-08"
+  ]
 }
