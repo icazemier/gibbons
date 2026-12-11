@@ -34,8 +34,12 @@ const registries = [
 // budget is minutes, not seconds. A generous window is only ever spent when
 // a version is genuinely missing; a version that ships late is served on
 // the first poll after it appears.
-const RETRIES = 20;
-const RETRY_DELAY_MS = 30000;
+// The budget is tunable for callers that need a fast answer instead of the
+// full window: scripts/jsr-publish-retry.mjs checks between its publish
+// attempts with a tight budget, so a half-succeeded publish is recognized
+// as success without waiting minutes for a version that is not coming.
+const RETRIES = Number(process.env.VERIFY_RETRIES ?? 20);
+const RETRY_DELAY_MS = Number(process.env.VERIFY_RETRY_DELAY_MS ?? 30000);
 
 let failed = false;
 
@@ -52,7 +56,9 @@ for (const registry of registries) {
         } catch (reason) {
             // A registry being unreachable is indistinguishable from one that has
             // not caught up yet, so it is retried rather than crashing the run.
-            log(`  ${registry.label}: unreachable (${reason.message}), retrying`);
+            log(
+                `  ${registry.label}: unreachable (${reason.message}), retrying`
+            );
         }
 
         if (!served && attempt < RETRIES) await sleep(RETRY_DELAY_MS);
