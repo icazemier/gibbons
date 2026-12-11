@@ -75,7 +75,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "cross-env": "^10.1.0",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "jsr": "^0.16.1",
     "rimraf": "^6.1.4",
     "ts-node": "^10.9.2",
