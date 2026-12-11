@@ -3,13 +3,13 @@ name: Node.js CI
 on:
   # Every working branch gets CI on push, whatever it is called: listing prefixes
   # meant a typo or an unlisted type silently got nothing. `main` is excluded
-  # because Release runs the same jobs there. `chore/backmerge-main` is the
-  # Release workflow's own bot branch — it carries only commits that already
-  # passed CI on the branch they came from, and building it left an
-  # `action_required` run behind every release, because CI on a
-  # github-actions[bot] branch waits for approval.
+  # because Release runs the same jobs there. `chore/backmerge-main` and
+  # `chore/version-packages-*` are the Release workflow's own bot branches —
+  # they carry only commits that already passed CI on the branch they came
+  # from, and building them left an `action_required` run behind every
+  # release, because CI on a github-actions[bot] branch waits for approval.
   push:
-    branches-ignore: [main, master, chore/backmerge-main]
+    branches-ignore: [main, master, chore/backmerge-main, chore/version-packages-*]
   pull_request:
     branches:
       - development
@@ -19,10 +19,23 @@ permissions:
   contents: read
 
 jobs:
+  # A run on the Release workflow's own PRs whose every other job is skipped —
+  # and whose PR the Release workflow merges itself a second later — strands
+  # under this repo's workflow-approval policy for bot PRs and renders as a red
+  # run with zero jobs executed. This sentinel runs ONLY on those bot branches
+  # so the run always has one executed, succeeding job and concludes green.
+  bot-release-branch:
+    name: Bot release branch — no CI by design
+    if: "startsWith(github.head_ref, 'chore/version-packages-') || github.head_ref == 'chore/backmerge-main'"
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Bot release machinery branch (version bump / back-merge): the real jobs skip by design — this code already passed CI on its source branch. This sentinel makes the run conclude green."
+
   test:
     name: Test on Node ${{ matrix.node-version }}
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, 'skip ci') && github.head_ref != 'chore/backmerge-main'"
+    if: "!contains(github.event.head_commit.message, 'skip ci') && !startsWith(github.head_ref, 'chore/version-packages-') && github.head_ref != 'chore/backmerge-main'"
     permissions:
       contents: read
     strategy:
@@ -63,7 +76,7 @@ jobs:
   # only path a consumer actually takes.
   pack:
     name: Verify the package installs as a consumer
-    if: "!contains(github.event.head_commit.message, 'skip ci') && github.head_ref != 'chore/backmerge-main'"
+    if: "!contains(github.event.head_commit.message, 'skip ci') && !startsWith(github.head_ref, 'chore/version-packages-') && github.head_ref != 'chore/backmerge-main'"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -79,7 +92,7 @@ jobs:
 
   bun:
     name: Test on Bun
-    if: "!contains(github.event.head_commit.message, 'skip ci') && github.head_ref != 'chore/backmerge-main'"
+    if: "!contains(github.event.head_commit.message, 'skip ci') && !startsWith(github.head_ref, 'chore/version-packages-') && github.head_ref != 'chore/backmerge-main'"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -100,7 +113,7 @@ jobs:
 
   deno:
     name: Import check on Deno
-    if: "!contains(github.event.head_commit.message, 'skip ci') && github.head_ref != 'chore/backmerge-main'"
+    if: "!contains(github.event.head_commit.message, 'skip ci') && !startsWith(github.head_ref, 'chore/version-packages-') && github.head_ref != 'chore/backmerge-main'"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -2,7 +2,7 @@
   "name": "@icazemier/gibbons",
   "type": "module",
   "private": false,
-  "version": "7.1.0",
+  "version": "7.1.1-beta.1",
   "description": "Gibbons is a Node.js module which helps in managing user groups and user permissions with `bitwise` efficiency.",
   "contributors": [
     {
@@ -54,7 +54,9 @@
     "pre-mode": "node ./scripts/pre-mode.mjs",
     "release:version": "npm run pre-mode && changeset version && npm install --package-lock-only",
     "release": "npm run pre-mode && changeset publish",
-    "publish:jsr": "jsr publish --allow-dirty"
+    "release:retry": "node ./scripts/release-retry.mjs",
+    "publish:jsr": "jsr publish --allow-dirty",
+    "publish:jsr:retry": "node ./scripts/jsr-publish-retry.mjs"
   },
   "repository": {
     "type": "git",
@@ -69,11 +71,11 @@
   "devDependencies": {
     "@changesets/cli": "^2.31.1",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "cross-env": "^10.1.0",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "jsr": "^0.16.1",
     "rimraf": "^6.1.4",
     "ts-node": "^10.9.2",

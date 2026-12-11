@@ -1,5 +1,21 @@
 # @icazemier/gibbons
 
+## 7.1.1-beta.0
+
+### Patch Changes
+
+- 95b1afe: chore(deps): dependency updates @types/node ^26.6.11->^26.6.12
+
+  Applied and verified by the Hatchet dependency-update flow.
+
+## 7.1.0
+
+### Minor Changes
+
+- 8e461c4: chore(deps): dependency updates jsr 0.14.3->^0.16.1, typescript-eslint ^8.74.0->^8.75.0
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 7.1.0-beta.0
 
 ### Minor Changes
