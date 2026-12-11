@@ -1,5 +1,13 @@
 # @icazemier/gibbons
 
+## 7.1.1-beta.1
+
+### Patch Changes
+
+- 0d51a0b: chore(deps): dependency updates eslint ^10.16.0->^10.17.0
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 7.1.1-beta.0
 
 ### Patch Changes
