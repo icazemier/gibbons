@@ -6,6 +6,14 @@ on:
       - main
       - development
 
+  # The dispatch trigger is hatchet's publish-reconciler contract: its daily
+  # sweep compares the branch's package.json version against what the
+  # registries actually serve and dispatches this workflow on `development`
+  # when they diverge. The workflow is idempotent (changesets publishes only
+  # unpublished versions), so a dispatch either publishes the stranded
+  # version or finds nothing to do. In the normal path this is never used.
+  workflow_dispatch:
+
 permissions:
   contents: read
 
@@ -18,7 +26,7 @@ jobs:
   test:
     name: Test on Node ${{ matrix.node-version }}
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, 'skip ci') && !contains(github.event.head_commit.message, 'skip release')"
+    if: "!contains(github.event.head_commit.message || '', 'skip ci') && !contains(github.event.head_commit.message || '', 'skip release')"
     permissions:
       contents: read
     strategy:
@@ -59,7 +67,7 @@ jobs:
   # only path a consumer actually takes.
   pack:
     name: Verify the package installs as a consumer
-    if: "!contains(github.event.head_commit.message, 'skip ci') && !contains(github.event.head_commit.message, 'skip release')"
+    if: "!contains(github.event.head_commit.message || '', 'skip ci') && !contains(github.event.head_commit.message || '', 'skip release')"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -77,7 +85,7 @@ jobs:
     name: Release
     needs: [test, pack]
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, 'skip ci') && !contains(github.event.head_commit.message, 'skip release')"
+    if: "!contains(github.event.head_commit.message || '', 'skip ci') && !contains(github.event.head_commit.message || '', 'skip release')"
     permissions:
       contents: write
       id-token: write
@@ -153,11 +161,17 @@ jobs:
       # release. Publishing goes through the runner's own npm, so it uses OIDC
       # trusted publishing and needs no long-lived token; provenance comes from
       # publishConfig.
+      # Retries are bounded inside the publish script (scripts/release-retry.mjs):
+      # three attempts with backoff and jitter absorb transient registry
+      # failures (2026-12-11: npm's transparency log answered 500 for ~17
+      # seconds and the release died on the spot) without masking a real one.
+      # The action stays at its pinned v1.9.0 on purpose — only the command it
+      # calls changes.
       - name: Publish
         id: changesets
         uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
-          publish: npm run release
+          publish: npm run release:retry
 
   jsr:
     name: Publish to JSR
@@ -200,12 +214,40 @@ jobs:
             fs.writeFileSync('jsr.json', JSON.stringify(jsr, null, 2) + '\n');
           "
 
+      # scripts/jsr-publish-retry.mjs retries with a served-already check
+      # between attempts: `jsr publish` can fail AFTER the registry created
+      # the version server-side (2026-12-11: version created at 10:15:13,
+      # CLI error at 10:15:16 on the transparency log), so a blind retry
+      # must never be the answer — registry evidence is.
       - name: Publish to JSR
-        run: npm run publish:jsr
+        run: npm run publish:jsr:retry
 
-      # `jsr publish` exits 0 when it skips an already-published version, so a
-      # green step never proved anything shipped. Both registries are asserted
-      # to actually serve this version before the run is called a success.
+  # Verification must not be downstream-skipped: on 2026-12-11 the npm
+  # publish step failed and every check that could have said what actually
+  # shipped — this very assertion, living inside the JSR job — was skipped
+  # with it. This job runs after the publish jobs no matter how they ended:
+  # green with registry evidence when a publish half-succeeded, red and loud
+  # when a version is genuinely missing. verify-published.mjs uses only Node
+  # built-ins, so there is no install step to fail or skip.
+  verify:
+    name: Verify both registries serve this version
+    needs: [release, jsr]
+    if: >-
+      always() && !contains(github.event.head_commit.message || '', 'skip release') &&
+      (needs.release.result == 'success' || needs.release.result == 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          # Consistent with the jsr job: nothing leaves a GITHUB_TOKEN behind
+          # in .git/config for third-party code to read.
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
       - name: Verify both registries serve this version
         run: npm run verify:published
 
@@ -218,7 +260,7 @@ jobs:
   backmerge:
     name: Keep development in step with main
     needs: release
-    if: "github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, 'skip ci') && !contains(github.event.head_commit.message, 'skip release')"
+    if: "github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message || '', 'skip ci') && !contains(github.event.head_commit.message || '', 'skip release')"
     runs-on: ubuntu-latest
     permissions:
       contents: write

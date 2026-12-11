@@ -54,7 +54,9 @@
     "pre-mode": "node ./scripts/pre-mode.mjs",
     "release:version": "npm run pre-mode && changeset version && npm install --package-lock-only",
     "release": "npm run pre-mode && changeset publish",
-    "publish:jsr": "jsr publish --allow-dirty"
+    "release:retry": "node ./scripts/release-retry.mjs",
+    "publish:jsr": "jsr publish --allow-dirty",
+    "publish:jsr:retry": "node ./scripts/jsr-publish-retry.mjs"
   },
   "repository": {
     "type": "git",
