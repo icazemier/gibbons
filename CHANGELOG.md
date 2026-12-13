@@ -1,5 +1,13 @@
 # @icazemier/gibbons
 
+## 7.1.2-beta.0
+
+### Patch Changes
+
+- 36002fa: chore(deps): dependency updates rimraf ^6.1.4->^6.1.5
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 7.1.1
 
 ### Patch Changes
