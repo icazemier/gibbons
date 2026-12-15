@@ -1,5 +1,13 @@
 # @icazemier/gibbons
 
+## 7.1.2-beta.1
+
+### Patch Changes
+
+- 82ac7a2: chore(deps): dependency updates typescript-eslint ^8.75.0->^8.76.0
+
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 7.1.2-beta.0
 
 ### Patch Changes
