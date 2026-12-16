@@ -87,6 +87,7 @@
   "overrides": {
     "cross-spawn": "^7.1.0",
     "markdown-it": "^15.0.3",
-    "minimatch": "^11.0.8"
+    "minimatch": "^11.0.8",
+    "semver": "^7.8.6"
   }
 }
