@@ -6,6 +6,7 @@
   },
   "changesets": [
     "hatchet-deps-2026-12-13-02-53",
-    "hatchet-deps-2026-12-15-00-24"
+    "hatchet-deps-2026-12-15-00-24",
+    "hatchet-security-2026-12-16-02-19"
   ]
 }

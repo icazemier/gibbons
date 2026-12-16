@@ -1,5 +1,13 @@
 # @icazemier/gibbons
 
+## 7.1.2-beta.2
+
+### Patch Changes
+
+- bca1a9f: fix(security): security fixes semver 7.8.5->7.8.6
+
+  Applied and verified by the Hatchet security flow.
+
 ## 7.1.2-beta.1
 
 ### Patch Changes
