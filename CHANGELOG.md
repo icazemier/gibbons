@@ -1,5 +1,25 @@
 # @icazemier/gibbons
 
+## 7.2.0-beta.3
+
+### Minor Changes
+
+- c20649d: chore(deps): dependency updates @changesets/cli ^2.31.1->^3.2.0
+  
+  Applied and verified by the Hatchet dependency-update flow.
+
+### Patch Changes
+
+- chore(deps): dependency updates rimraf ^6.1.4->^6.1.5
+  
+  Applied and verified by the Hatchet dependency-update flow.
+- chore(deps): dependency updates typescript-eslint ^8.75.0->^8.76.0
+  
+  Applied and verified by the Hatchet dependency-update flow.
+- fix(security): security fixes semver 7.8.5->7.8.6
+  
+  Applied and verified by the Hatchet security flow.
+
 ## 7.1.2-beta.2
 
 ### Patch Changes
