@@ -165,13 +165,22 @@ jobs:
       # three attempts with backoff and jitter absorb transient registry
       # failures (2026-12-11: npm's transparency log answered 500 for ~17
       # seconds and the release died on the spot) without masking a real one.
-      # The action stays at its pinned v1.9.0 on purpose — only the command it
-      # calls changes.
+      # v2.x of changesets/action: v1.9.0 carried a legacy changesets-v1
+      # pre-mode scan that reads .changeset/pre/changes.md whenever a
+      # .changeset/pre/ directory exists, crashing with ENOENT under the v3
+      # CLI's pre mode (which keeps individual changesets there and stores
+      # state in pre.json). v2 removed that read. v2 also renamed inputs:
+      # publish -> publish-script, createGithubReleases -> create-github-releases,
+      # commitMode: git-cli -> push-with-git-cli (v2 default is false, so set it
+      # explicitly to keep tagging via the git CLI). setupGitUser is gone — v2
+      # configures the git user itself.
       - name: Publish
         id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          publish: npm run release:retry
+          publish-script: npm run release:retry
+          create-github-releases: true
+          push-with-git-cli: true
 
   jsr:
     name: Publish to JSR
