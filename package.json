@@ -77,11 +77,11 @@
     "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
     "jsr": "^0.16.1",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "ts-node": "^10.9.2",
     "typedoc": "^0.28.19",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
   },
   "overrides": {
