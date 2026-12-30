@@ -1,5 +1,13 @@
 # @icazemier/gibbons
 
+## 7.2.0-beta.5
+
+### Patch Changes
+
+- 481d2e4: chore(deps): dependency updates rimraf ^6.1.6->^6.1.7, typescript-eslint ^8.77.0->^8.79.0
+  
+  Applied and verified by the Hatchet dependency-update flow.
+
 ## 7.2.0-beta.4
 
 ### Patch Changes
