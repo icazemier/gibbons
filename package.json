@@ -77,17 +77,17 @@
     "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
     "jsr": "^0.16.1",
-    "rimraf": "^6.1.6",
+    "rimraf": "^6.1.7",
     "ts-node": "^10.9.2",
     "typedoc": "^0.28.19",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   },
   "overrides": {
     "cross-spawn": "^7.1.0",
     "markdown-it": "^15.0.3",
-    "minimatch": "^11.0.8",
+    "minimatch": "^11.0.25",
     "semver": "^7.8.6"
   }
 }
